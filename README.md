@@ -1,1 +1,1 @@
-This confirmation triggers implementation in the next approved tool call; no changes were published by this message.
+<p align="right"><a href="https://github.com/dtobal8/dtobal8.github.io/edit/main/README.md">✏️ Edit this page on GitHub</a></p>
