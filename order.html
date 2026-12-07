@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#244b38">
-  <meta name="description" content="Add Pawtech products to your basket and prepare an order request.">
-  <title>Your Basket — Pawtech Products</title>
+  <meta name="description" content="Add Pawtech products to your order and prepare an order request.">
+  <title>Your Order — Pawtech Products</title>
   <link rel="stylesheet" href="styles.css">
   <style>
     .cart-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,.8fr);gap:1.5rem;align-items:start;margin-top:2rem}
@@ -27,18 +27,18 @@
   </style>
 </head>
 <body>
-  <header><div class="wrap nav"><a class="brand" href="index.html"><span class="brand-mark">🐾</span><span>Pawtech Products</span></a><nav class="nav-links" aria-label="Main navigation"><a href="index.html">Home</a><a href="products.html">Products</a><a class="active" href="order.html" aria-current="page">Basket <span id="nav-count">0</span></a></nav><a class="nav-cta" href="products.html">Keep shopping →</a></div></header>
+  <header><div class="wrap nav"><a class="brand" href="index.html"><span class="brand-mark">🐾</span><span>Pawtech Products</span></a><nav class="nav-links" aria-label="Main navigation"><a href="index.html">Home</a><a href="products.html">Products</a><a class="active" href="order.html" aria-current="page">Order <span id="nav-count">0</span></a></nav><a class="nav-cta" href="products.html">Keep shopping →</a></div></header>
   <main><section class="section section-alt"><div class="wrap">
-    <div class="section-heading"><div class="eyebrow">Your next happy delivery</div><h1 class="page-title">Your basket</h1><p>Add products, adjust quantities, and prepare an order request. No payment is taken on this demo site.</p></div>
+    <div class="section-heading"><div class="eyebrow">Your next happy delivery</div><h1 class="page-title">Your order</h1><p>Add products, adjust quantities, and prepare an order request. No payment is taken on this demo site.</p></div>
     <div class="cart-layout">
       <section class="cart-panel" aria-labelledby="shop-heading"><h2 id="shop-heading">Shop products</h2><div class="shop-grid" id="shop-grid"></div></section>
-      <aside class="basket-panel" aria-labelledby="basket-heading"><h2 id="basket-heading">Basket <span aria-live="polite">(<span id="basket-count">0</span>)</span></h2><div id="basket-items" aria-live="polite"></div><div class="total-row"><span>Estimated total</span><span id="basket-total">$0.00</span></div><p class="recurring-note" id="recurring-note"></p>
+      <aside class="basket-panel" aria-labelledby="basket-heading"><h2 id="basket-heading">Order <span aria-live="polite">(<span id="basket-count">0</span>)</span></h2><div id="basket-items" aria-live="polite"></div><div class="total-row"><span>Estimated total</span><span id="basket-total">$0.00</span></div><p class="recurring-note" id="recurring-note"></p>
         <form id="checkout-form"><div class="checkout-fields"><label for="customer-name">Your name<input id="customer-name" name="name" autocomplete="name" required></label><label for="customer-email">Email address<input id="customer-email" name="email" type="email" autocomplete="email" required></label><label for="notes">Notes <span class="fine-print">(optional)</span><textarea id="notes" name="notes" placeholder="Pet details or delivery questions"></textarea></label></div><button class="button checkout-button" id="checkout-button" type="submit" disabled>Prepare order request</button></form>
         <div id="order-output" class="order-output" aria-live="polite"></div>
       </aside>
     </div>
   </div></section></main>
-  <footer><div class="wrap footer-row"><p>© <span id="year"></span> Pawtech Products</p><div class="footer-links"><a href="index.html">Home</a><a href="products.html">Shop</a><a href="order.html">Basket</a></div></div></footer>
+  <footer><div class="wrap footer-row"><p>© <span id="year"></span> Pawtech Products</p><div class="footer-links"><a href="index.html">Home</a><a href="products.html">Shop</a><a href="order.html">Order</a></div></div></footer>
   <script>
     const products = [
       {name:'Smart Automatic Feeder',price:69.99,icon:'🍽️',description:'Scheduled meals made easier for busy days.'},
@@ -78,7 +78,7 @@
         const description = document.createElement('p'); description.textContent = product.description;
         const bottom = document.createElement('div'); bottom.className = 'shop-bottom';
         const price = document.createElement('span'); price.className = 'shop-price'; price.textContent = formatter.format(product.price) + (product.recurring ? '/month' : '');
-        const button = document.createElement('button'); button.className = 'add-button'; button.type = 'button'; button.textContent = 'Add to basket'; button.addEventListener('click',() => addProduct(product.name));
+        const button = document.createElement('button'); button.className = 'add-button'; button.type = 'button'; button.textContent = 'Add to order'; button.addEventListener('click',() => addProduct(product.name));
         bottom.append(price,button); card.append(icon,title,description,bottom); return card;
       }));
     }
@@ -90,7 +90,7 @@
       checkoutButton.disabled = entries.length === 0;
       const hasMonthly = entries.some(product => product.recurring);
       recurringNote.textContent = hasMonthly ? 'Monthly Enrichment Box charges are shown as a monthly estimate; this request does not start a subscription.' : '';
-      if (!entries.length) { const empty = document.createElement('p'); empty.className = 'basket-empty'; empty.textContent = 'Your basket is empty. Add a product to get started.'; basketItems.replaceChildren(empty); return; }
+      if (!entries.length) { const empty = document.createElement('p'); empty.className = 'basket-empty'; empty.textContent = 'Your order is empty. Add a product to get started.'; basketItems.replaceChildren(empty); return; }
       basketItems.replaceChildren(...entries.map(product => {
         const row = document.createElement('div'); row.className = 'basket-item';
         const icon = document.createElement('div'); icon.className = 'basket-item-icon'; icon.setAttribute('aria-hidden','true'); icon.textContent = product.icon;
@@ -112,9 +112,10 @@
     renderBasket();
 
     document.getElementById('checkout-form').addEventListener('submit',event => {
+      event.preventEvent && event.preventEvent();
       event.preventDefault(); if (!event.currentTarget.reportValidity()) return;
       const data = new FormData(event.currentTarget);
-      const lines = ['PAWTECH PRODUCTS — ORDER REQUEST',`Name: ${String(data.get('name')).trim()}`,`Email: ${String(data.get('email')).trim()}`,'','Basket:'];
+      const lines = ['PAWTECH PRODUCTS — ORDER REQUEST',`Name: ${String(data.get('name')).trim()}`,`Email: ${String(data.get('email')).trim()}`,'','Order:'];
       for (const product of products) { const quantity = Number(basket[product.name]) || 0; if (quantity) lines.push(`${product.icon} ${product.name} × ${quantity} — ${formatter.format(product.price * quantity)}${product.recurring ? ' per month' : ''}`); }
       lines.push('',`Estimated total: ${totalLabel.textContent}${products.some(product => product.recurring && Number(basket[product.name]) > 0) ? ' (includes monthly item)' : ''}`);
       const notes = String(data.get('notes') || '').trim(); if (notes) lines.push(`Notes: ${notes}`);
