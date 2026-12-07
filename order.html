@@ -16,6 +16,7 @@
     .shop-icon{height:92px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#edf5ec,#dfeade);font-size:3.5rem;margin-bottom:.8rem}
     .shop-card h3{margin:.2rem 0 .4rem;color:var(--green)}.shop-card p{margin:0 0 .8rem;color:var(--muted);line-height:1.5;font-size:.94rem;flex:1}
     .shop-bottom{display:flex;align-items:center;justify-content:space-between;gap:.5rem}.shop-price{font-weight:750;color:var(--ink)}
+    .breed-field{display:grid;gap:.35rem;margin:0 0 .85rem;color:var(--ink);font-size:.9rem;font-weight:650}.breed-select{width:100%;padding:.65rem .75rem;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);font:inherit}
     .add-button,.remove-button,.quantity-button,.copy-button{cursor:pointer}.add-button{border:0;border-radius:999px;background:var(--green);color:white;padding:.65rem .9rem;font:inherit;font-weight:700}.add-button:hover{background:var(--green2)}
     .basket-empty{color:var(--muted);padding:1rem 0}.basket-item{display:grid;grid-template-columns:48px 1fr auto;gap:.75rem;align-items:center;padding:1rem 0;border-bottom:1px solid var(--line)}
     .basket-item-icon{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:var(--mint);font-size:1.8rem}.basket-item h3{font-size:1rem;margin:0 0 .2rem;color:var(--ink)}.basket-item small{color:var(--muted)}
@@ -32,7 +33,7 @@
     <div class="section-heading"><div class="eyebrow">Your next happy delivery</div><h1 class="page-title">Your order</h1><p>Add products, adjust quantities, and prepare an order request. No payment is taken on this demo site.</p></div>
     <div class="cart-layout">
       <section class="cart-panel" aria-labelledby="shop-heading"><h2 id="shop-heading">Shop products</h2><div class="shop-grid" id="shop-grid"></div></section>
-      <aside class="basket-panel" aria-labelledby="basket-heading"><h2 id="basket-heading">Order <span aria-live="polite">(<span id="basket-count">0</span>)</span></h2><div id="basket-items" aria-live="polite"></div><div class="total-row"><span>Estimated total</span><span id="basket-total">$0.00</span></div><p class="recurring-note" id="recurring-note"></p>
+      <aside class="basket-panel" aria-labelledby="order-heading"><h2 id="order-heading">Order <span aria-live="polite">(<span id="order-count">0</span>)</span></h2><div id="order-items" aria-live="polite"></div><div class="total-row"><span>Estimated total</span><span id="order-total">$0.00</span></div><p class="recurring-note" id="recurring-note"></p>
         <form id="checkout-form"><div class="checkout-fields"><label for="customer-name">Your name<input id="customer-name" name="name" autocomplete="name" required></label><label for="customer-email">Email address<input id="customer-email" name="email" type="email" autocomplete="email" required></label><label for="notes">Notes <span class="fine-print">(optional)</span><textarea id="notes" name="notes" placeholder="Pet details or delivery questions"></textarea></label></div><button class="button checkout-button" id="checkout-button" type="submit" disabled>Prepare order request</button></form>
         <div id="order-output" class="order-output" aria-live="polite"></div>
       </aside>
@@ -44,9 +45,9 @@
       {name:'Smart Automatic Feeder',price:69.99,icon:'🍽️',description:'Scheduled meals made easier for busy days.'},
       {name:'Smart GPS Pet Tracker',price:39.99,icon:'📍',description:'Keep track of your pet on walks and adventures.'},
       {name:'Smart Hydration Fountain',price:49.99,icon:'🚰',description:'Circulating water to encourage daily hydration.'},
-      {name:'ComfortFit Adjustable Harness',price:29.99,icon:'🦮',description:'An adjustable, comfortable fit for everyday walks.'},
-      {name:'Everyday Cozy Pet Coat',price:34.99,icon:'🧥',description:'Extra warmth for colder days.'},
-      {name:'Breed-Friendly Toy Set',price:19.99,icon:'🧸',description:'Toys for chewing, fetching, and play.'},
+      {name:'ComfortFit Adjustable Harness',price:29.99,icon:'🦮',description:'An adjustable, comfortable fit for everyday walks.',breedSpecific:true},
+      {name:'Everyday Cozy Pet Coat',price:34.99,icon:'🧥',description:'Extra warmth for colder days.',breedSpecific:true},
+      {name:'Breed-Friendly Toy Set',price:19.99,icon:'🧸',description:'Toys for chewing, fetching, and play.',breedSpecific:true},
       {name:'Interactive Puzzle Mat',price:24.99,icon:'🧩',description:'A scent-search activity for indoor enrichment.'},
       {name:'Monthly Enrichment Box',price:34.99,icon:'🎁',description:'A new collection of activities each month.',recurring:true},
       {name:'Pet Travel Carrier',price:59.99,icon:'🧳',description:'A portable carrier for trips and outings.'},
@@ -54,70 +55,101 @@
       {name:'Eco-Friendly Waste Bags',price:12.99,icon:'♻️',description:'Compostable bags for walks and outdoor activities.'},
       {name:'Indoor Pet Potty System',price:49.99,icon:'🏠',description:'A designated indoor potty area for your pet.'}
     ];
+    const breeds = ['Mixed breed','Labrador Retriever','Golden Retriever','German Shepherd','French Bulldog','Bulldog','Poodle','Beagle','Dachshund','Chihuahua','Yorkshire Terrier','Shih Tzu','Corgi','Other'];
     const formatter = new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});
     const storageKey = 'pawtech-basket-v1';
-    let basket = {};
-    try { basket = JSON.parse(localStorage.getItem(storageKey) || '{}') || {}; } catch { basket = {}; }
+    let order = {};
+    try { order = JSON.parse(localStorage.getItem(storageKey) || '{}') || {}; } catch { order = {}; }
     const shopGrid = document.getElementById('shop-grid');
-    const basketItems = document.getElementById('basket-items');
-    const countLabel = document.getElementById('basket-count');
+    const orderItems = document.getElementById('order-items');
+    const countLabel = document.getElementById('order-count');
     const navCount = document.getElementById('nav-count');
-    const totalLabel = document.getElementById('basket-total');
+    const totalLabel = document.getElementById('order-total');
     const checkoutButton = document.getElementById('checkout-button');
     const recurringNote = document.getElementById('recurring-note');
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    function saveBasket() { try { localStorage.setItem(storageKey,JSON.stringify(basket)); } catch {} }
-    function addProduct(name) { if (!products.some(product => product.name === name)) return; basket[name] = (Number(basket[name]) || 0) + 1; saveBasket(); renderBasket(); }
-    function changeQuantity(name,delta) { basket[name] = (Number(basket[name]) || 0) + delta; if (basket[name] <= 0) delete basket[name]; saveBasket(); renderBasket(); }
+    function variantKey(name,breed='') { return breed ? `${name}::${breed}` : name; }
+    function decodeKey(key) {
+      const splitAt = key.lastIndexOf('::');
+      if (splitAt < 0) return {name:key,breed:''};
+      return {name:key.slice(0,splitAt),breed:key.slice(splitAt+2)};
+    }
+    function orderEntries() {
+      return Object.entries(order).map(([key,quantity]) => {
+        const variant = decodeKey(key), product = products.find(item => item.name === variant.name);
+        return product && Number(quantity) > 0 ? {...product,breed:variant.breed,key,quantity:Number(quantity)} : null;
+      }).filter(Boolean);
+    }
+    function saveOrder() { try { localStorage.setItem(storageKey,JSON.stringify(order)); } catch {} }
+    function addProduct(name,breed='') {
+      const product = products.find(item => item.name === name); if (!product) return;
+      if (product.breedSpecific && !breed) return;
+      const key = variantKey(name,breed); order[key] = (Number(order[key]) || 0) + 1; saveOrder(); renderOrder();
+    }
+    function changeQuantity(key,delta) { order[key] = (Number(order[key]) || 0) + delta; if (order[key] <= 0) delete order[key]; saveOrder(); renderOrder(); }
     function renderShop() {
-      shopGrid.replaceChildren(...products.map(product => {
+      shopGrid.replaceChildren(...products.map((product,index) => {
         const card = document.createElement('article'); card.className = 'shop-card';
         const icon = document.createElement('div'); icon.className = 'shop-icon'; icon.setAttribute('role','img'); icon.setAttribute('aria-label',product.name); icon.textContent = product.icon;
         const title = document.createElement('h3'); title.textContent = product.name;
         const description = document.createElement('p'); description.textContent = product.description;
+        card.append(icon,title,description);
+        let breedSelect = null;
+        if (product.breedSpecific) {
+          const field = document.createElement('label'); field.className = 'breed-field'; field.htmlFor = `breed-${index}`; field.append(document.createTextNode('Choose your pet’s breed'));
+          breedSelect = document.createElement('select'); breedSelect.className = 'breed-select'; breedSelect.id = `breed-${index}`; breedSelect.required = true;
+          const prompt = document.createElement('option'); prompt.value = ''; prompt.textContent = 'Select a breed'; prompt.disabled = true; prompt.selected = true; breedSelect.append(prompt);
+          for (const breed of breeds) { const option = document.createElement('option'); option.value = breed; option.textContent = breed; breedSelect.append(option); }
+          field.append(breedSelect); card.append(field);
+        }
         const bottom = document.createElement('div'); bottom.className = 'shop-bottom';
         const price = document.createElement('span'); price.className = 'shop-price'; price.textContent = formatter.format(product.price) + (product.recurring ? '/month' : '');
-        const button = document.createElement('button'); button.className = 'add-button'; button.type = 'button'; button.textContent = 'Add to order'; button.addEventListener('click',() => addProduct(product.name));
-        bottom.append(price,button); card.append(icon,title,description,bottom); return card;
+        const button = document.createElement('button'); button.className = 'add-button'; button.type = 'button'; button.textContent = 'Add to order';
+        button.addEventListener('click',() => {
+          if (product.breedSpecific && !breedSelect.value) { breedSelect.reportValidity(); breedSelect.focus(); return; }
+          addProduct(product.name,breedSelect ? breedSelect.value : '');
+        });
+        bottom.append(price,button); card.append(bottom); return card;
       }));
     }
-    function renderBasket() {
-      const entries = products.filter(product => Number(basket[product.name]) > 0);
-      const count = entries.reduce((sum,product) => sum + Number(basket[product.name]),0);
-      const total = entries.reduce((sum,product) => sum + product.price * Number(basket[product.name]),0);
+    function renderOrder() {
+      const entries = orderEntries();
+      const count = entries.reduce((sum,item) => sum + item.quantity,0);
+      const total = entries.reduce((sum,item) => sum + item.price * item.quantity,0);
       countLabel.textContent = String(count); navCount.textContent = String(count); totalLabel.textContent = formatter.format(total);
       checkoutButton.disabled = entries.length === 0;
-      const hasMonthly = entries.some(product => product.recurring);
-      recurringNote.textContent = hasMonthly ? 'Monthly Enrichment Box charges are shown as a monthly estimate; this request does not start a subscription.' : '';
-      if (!entries.length) { const empty = document.createElement('p'); empty.className = 'basket-empty'; empty.textContent = 'Your order is empty. Add a product to get started.'; basketItems.replaceChildren(empty); return; }
-      basketItems.replaceChildren(...entries.map(product => {
+      recurringNote.textContent = entries.some(item => item.recurring) ? 'Monthly Enrichment Box charges are shown as a monthly estimate; this request does not start a subscription.' : '';
+      if (!entries.length) { const empty = document.createElement('p'); empty.className = 'basket-empty'; empty.textContent = 'Your order is empty. Add a product to get started.'; orderItems.replaceChildren(empty); return; }
+      orderItems.replaceChildren(...entries.map(product => {
         const row = document.createElement('div'); row.className = 'basket-item';
         const icon = document.createElement('div'); icon.className = 'basket-item-icon'; icon.setAttribute('aria-hidden','true'); icon.textContent = product.icon;
         const details = document.createElement('div'); const title = document.createElement('h3'); title.textContent = product.name;
-        const unit = document.createElement('small'); unit.textContent = formatter.format(product.price) + (product.recurring ? '/month each' : ' each');
+        const unit = document.createElement('small'); unit.textContent = formatter.format(product.price) + (product.recurring ? '/month each' : ' each') + (product.breedSpecific ? ` · Breed: ${product.breed || 'not selected'}` : '');
         const controls = document.createElement('div'); controls.className = 'basket-controls';
-        const minus = document.createElement('button'); minus.type = 'button'; minus.className = 'quantity-button'; minus.setAttribute('aria-label','Remove one ' + product.name); minus.textContent = '−'; minus.addEventListener('click',() => changeQuantity(product.name,-1));
-        const quantity = document.createElement('span'); quantity.className = 'quantity-value'; quantity.textContent = String(basket[product.name]);
-        const plus = document.createElement('button'); plus.type = 'button'; plus.className = 'quantity-button'; plus.setAttribute('aria-label','Add one ' + product.name); plus.textContent = '+'; plus.addEventListener('click',() => changeQuantity(product.name,1));
-        const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'remove-button'; remove.textContent = 'Remove'; remove.addEventListener('click',() => { delete basket[product.name]; saveBasket(); renderBasket(); });
+        const minus = document.createElement('button'); minus.type = 'button'; minus.className = 'quantity-button'; minus.setAttribute('aria-label','Remove one ' + product.name); minus.textContent = '−'; minus.addEventListener('click',() => changeQuantity(product.key,-1));
+        const quantity = document.createElement('span'); quantity.className = 'quantity-value'; quantity.textContent = String(product.quantity);
+        const plus = document.createElement('button'); plus.type = 'button'; plus.className = 'quantity-button'; plus.setAttribute('aria-label','Add one ' + product.name); plus.textContent = '+'; plus.addEventListener('click',() => changeQuantity(product.key,1));
+        const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'remove-button'; remove.textContent = 'Remove'; remove.addEventListener('click',() => { delete order[product.key]; saveOrder(); renderOrder(); });
         controls.append(minus,quantity,plus,remove); details.append(title,unit,controls);
-        const lineTotal = document.createElement('span'); lineTotal.className = 'basket-item-total'; lineTotal.textContent = formatter.format(product.price * Number(basket[product.name])) + (product.recurring ? '/mo' : '');
+        const lineTotal = document.createElement('span'); lineTotal.className = 'basket-item-total'; lineTotal.textContent = formatter.format(product.price * product.quantity) + (product.recurring ? '/mo' : '');
         row.append(icon,details,lineTotal); return row;
       }));
     }
     renderShop();
     const requested = new URLSearchParams(location.search).get('item');
-    if (requested && products.some(product => product.name === requested)) { addProduct(requested); history.replaceState({},'',location.pathname); }
-    renderBasket();
+    const requestedProduct = products.find(product => product.name === requested);
+    if (requestedProduct && !requestedProduct.breedSpecific) { addProduct(requestedProduct.name); history.replaceState({},'',location.pathname); }
+    else if (requestedProduct && requestedProduct.breedSpecific) { const index = products.indexOf(requestedProduct); document.getElementById(`breed-${index}`).focus(); }
+    renderOrder();
 
     document.getElementById('checkout-form').addEventListener('submit',event => {
-      event.preventEvent && event.preventEvent();
       event.preventDefault(); if (!event.currentTarget.reportValidity()) return;
       const data = new FormData(event.currentTarget);
       const lines = ['PAWTECH PRODUCTS — ORDER REQUEST',`Name: ${String(data.get('name')).trim()}`,`Email: ${String(data.get('email')).trim()}`,'','Order:'];
-      for (const product of products) { const quantity = Number(basket[product.name]) || 0; if (quantity) lines.push(`${product.icon} ${product.name} × ${quantity} — ${formatter.format(product.price * quantity)}${product.recurring ? ' per month' : ''}`); }
-      lines.push('',`Estimated total: ${totalLabel.textContent}${products.some(product => product.recurring && Number(basket[product.name]) > 0) ? ' (includes monthly item)' : ''}`);
+      for (const item of orderEntries()) lines.push(`${item.icon} ${item.name}${item.breedSpecific ? ` — Breed: ${item.breed || 'not selected'}` : ''} × ${item.quantity} — ${formatter.format(item.price * item.quantity)}${item.recurring ? ' per month' : ''}`);
+      const hasMonthly = orderEntries().some(item => item.recurring);
+      lines.push('',`Estimated total: ${totalLabel.textContent}${hasMonthly ? ' (includes monthly item)' : ''}`);
       const notes = String(data.get('notes') || '').trim(); if (notes) lines.push(`Notes: ${notes}`);
       lines.push('','This is an order request; payment and fulfillment must be confirmed separately.');
       const summary = lines.join('\n');
