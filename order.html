@@ -4,22 +4,84 @@
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#244b38"><title>Place an Order — Pawtech Products</title><link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header><div class="wrap nav"><a class="brand" href="index.html"><span class="brand-mark">🐾</span><span>Pawtech Products</span></a><nav class="nav-links"><a href="index.html">Home</a><a href="products.html">Products &amp; Services</a><a class="active" href="order.html">Order</a></nav></div></header>
+  <header><div class="wrap nav"><a class="brand" href="index.html"><span class="brand-mark">🐾</span><span>Pawtech Products</span></a><nav class="nav-links" aria-label="Main navigation"><a href="index.html">Home</a><a href="products.html">Products &amp; Services</a><a class="active" href="order.html">Order</a></nav></div></header>
   <main>
-    <section class="section section-alt"><div class="wrap"><div class="section-heading"><div class="eyebrow">Your next happy delivery</div><h1 class="page-title">Place an order</h1><p>Choose a product or service and leave your details. We’ll prepare an order summary for you.</p></div>
-      <div class="order-layout"><form class="form-card" id="order-form"><h3>Order details</h3><p class="form-intro">Tell us what you’re looking for.</p><div class="form-grid"><div class="field full"><label for="item">Product or service</label><select id="item" name="item" required><option value="PawTrack GPS Tag" data-price="49">PawTrack GPS Tag — $49.00</option><option value="SmartServe Feeder" data-price="89">SmartServe Feeder — $89.00</option><option value="FreshFlow Fountain" data-price="39">FreshFlow Fountain — $39.00</option><option value="Setup & Smart-Care Session" data-price="19">Setup &amp; Smart-Care Session — $19.00</option></select></div><div class="field"><label for="quantity">Quantity</label><input id="quantity" name="quantity" type="number" min="1" value="1" required></div><div class="field"><label for="customer-name">Your name</label><input id="customer-name" name="customerName" autocomplete="name" required></div><div class="field full"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" required></div><div class="field full"><label for="notes">Notes <span class="optional">(optional)</span></label><textarea id="notes" name="notes" placeholder="Pet’s name, delivery questions, or anything else we should know"></textarea></div></div><div class="total-row"><span>Estimated total</span><span id="total">$49.00</span></div><button class="button" type="submit">Prepare order summary</button><p class="fine-print">This demo form doesn’t take payment or send your order. Copy the summary and contact the store to complete the order.</p><div class="order-output" id="order-output" role="status"></div></form>
-      <aside class="order-note"><div class="note-icon">💌</div><h3>A personal touch, every time.</h3><p>We’re a small shop, so your order matters to us. Add a note with any questions and we’ll help you find the right fit.</p><div class="note-step"><span class="step-num">1</span><p><strong>Choose your item</strong><br>Pick a product or service from the list.</p></div><div class="note-step"><span class="step-num">2</span><p><strong>Share your details</strong><br>Tell us how to follow up with you.</p></div><div class="note-step"><span class="step-num">3</span><p><strong>Copy your request</strong><br>Save the summary to complete your order.</p></div></aside></div>
+    <section class="section section-alt"><div class="wrap"><div class="section-heading"><div class="eyebrow">Your next happy delivery</div><h1 class="page-title">Place an order</h1><p>Choose a product and leave your details. We’ll prepare an order summary for you.</p></div>
+      <div class="order-layout"><form class="form-card" id="order-form"><h3>Order details</h3><p class="form-intro">Tell us what you’re looking for.</p><div class="form-grid">
+        <div class="field full"><label for="item">Product</label><select id="item" name="item" required>
+          <option value="Smart Automatic Feeder" data-price="69.99">Smart Automatic Feeder — $69.99</option>
+          <option value="Smart GPS Pet Tracker" data-price="39.99">Smart GPS Pet Tracker — $39.99</option>
+          <option value="Smart Hydration Fountain" data-price="49.99">Smart Hydration Fountain — $49.99</option>
+          <option value="ComfortFit Adjustable Harness" data-price="29.99">ComfortFit Adjustable Harness — $29.99</option>
+          <option value="Everyday Cozy Pet Coat" data-price="34.99">Everyday Cozy Pet Coat — $34.99</option>
+          <option value="Breed-Friendly Toy Set" data-price="19.99">Breed-Friendly Toy Set — $19.99</option>
+          <option value="Interactive Puzzle Mat" data-price="24.99">Interactive Puzzle Mat — $24.99</option>
+          <option value="Monthly Enrichment Box" data-price="34.99">Monthly Enrichment Box — $34.99/month</option>
+          <option value="Pet Travel Carrier" data-price="59.99">Pet Travel Carrier — $59.99</option>
+          <option value="Pet Car Booster Seat" data-price="44.99">Pet Car Booster Seat — $44.99</option>
+          <option value="Eco-Friendly Waste Bags" data-price="12.99">Eco-Friendly Waste Bags — $12.99</option>
+          <option value="Indoor Pet Potty System" data-price="49.99">Indoor Pet Potty System — $49.99</option>
+        </select></div>
+        <div class="field"><label for="quantity">Quantity</label><input id="quantity" name="quantity" type="number" min="1" value="1" required></div>
+        <div class="field"><label for="customer-name">Your name</label><input id="customer-name" name="customerName" autocomplete="name" required></div>
+        <div class="field full"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field full"><label for="notes">Notes <span class="optional">(optional)</span></label><textarea id="notes" name="notes" placeholder="Pet’s name, breed, size, delivery questions, or anything else we should know"></textarea></div>
+      </div><div class="total-row"><span>Estimated total</span><span id="total">$69.99</span></div><button class="button" type="submit">Prepare order summary</button><p class="fine-print">This demo form doesn’t take payment or send your order. The Monthly Enrichment Box price is per month. Copy the summary and contact the store to complete the order.</p><div class="order-output" id="order-output" role="status" aria-live="polite"></div></form>
+      <aside class="order-note"><div class="note-icon">💌</div><h3>A personal touch, every time.</h3><p>We’re a small shop, so your order matters to us. Add a note with your pet’s breed or size and we’ll help you find the right fit.</p><div class="note-step"><span class="step-num">1</span><p><strong>Choose your item</strong><br>Pick a product from the list.</p></div><div class="note-step"><span class="step-num">2</span><p><strong>Share your details</strong><br>Tell us how to follow up with you.</p></div><div class="note-step"><span class="step-num">3</span><p><strong>Copy your request</strong><br>Save the summary to complete your order.</p></div></aside></div>
     </div></section>
   </main>
   <footer><div class="wrap footer-row"><p>© <span id="year"></span> Pawtech Products</p><div class="footer-links"><a href="index.html">Home</a><a href="products.html">Shop</a><a href="order.html">Order</a></div></div></footer>
   <script>
-  document.getElementById('year').textContent=new Date().getFullYear();
-  const select=document.getElementById('item'),quantity=document.getElementById('quantity'),total=document.getElementById('total');
-  const requested=new URLSearchParams(location.search).get('item');
-  if(requested){for(const option of select.options){if(option.value===requested){select.value=requested;break}}}
-  function update(){const price=Number(select.selectedOptions[0].dataset.price),qty=Math.max(1,Number(quantity.value)||1);total.textContent=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(price*qty)}
-  select.addEventListener('change',update);quantity.addEventListener('input',update);update();
-  document.getElementById('order-form').addEventListener('submit',event=>{event.preventEvent?.();event.preventDefault();const data=new FormData(event.currentTarget),option=select.selectedOptions[0],qty=Math.max(1,Number(data.get('quantity'))||1),sum=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(Number(option.dataset.price)*qty),notes=String(data.get('notes')||'').trim();const text=['PAWTECH PRODUCTS — ORDER REQUEST','Item: '+option.value,'Quantity: '+qty,'Estimated total: '+sum,'Name: '+data.get('customerName'),'Email: '+data.get('email')];if(notes)text.push('Notes: '+notes);const output=document.getElementById('order-output');output.textContent=text.join('\n');output.classList.add('show');const copy=document.createElement('button');copy.type='button';copy.className='button copy-button';copy.textContent='Copy order summary';copy.onclick=async()=>{try{await navigator.clipboard.writeText(text.join('\n'));copy.textContent='Copied!'}catch{copy.textContent='Select and copy the summary above'}};output.append(copy)});
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const select = document.getElementById('item');
+    const quantity = document.getElementById('quantity');
+    const total = document.getElementById('total');
+    const formatter = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+    const requested = new URLSearchParams(location.search).get('item');
+    if (requested) {
+      for (const option of select.options) {
+        if (option.value === requested) { select.value = requested; break; }
+      }
+    }
+    function updateTotal() {
+      const price = Number(select.selectedOptions[0].dataset.price || 0);
+      const count = Math.max(1, Number(quantity.value) || 1);
+      total.textContent = formatter.format(price * count);
+    }
+    select.addEventListener('change', updateTotal);
+    quantity.addEventListener('input', updateTotal);
+    updateTotal();
+
+    document.getElementById('order-form').addEventListener('submit', event => {
+      event.preventDefault();
+      const formData = new FormData(event.currentTarget);
+      const option = select.selectedOptions[0];
+      const count = Math.max(1, Number(formData.get('quantity')) || 1);
+      const amount = formatter.format(Number(option.dataset.price) * count);
+      const lines = [
+        'PAWTECH PRODUCTS — ORDER REQUEST',
+        `Item: ${option.value}`,
+        `Quantity: ${count}`,
+        `Estimated total: ${amount}${option.value === 'Monthly Enrichment Box' ? ' per month' : ''}`,
+        `Name: ${formData.get('customerName')}`,
+        `Email: ${formData.get('email')}`
+      ];
+      const notes = String(formData.get('notes') || '').trim();
+      if (notes) lines.push(`Notes: ${notes}`);
+      const summary = lines.join('\n');
+      const output = document.getElementById('order-output');
+      output.replaceChildren(document.createTextNode(summary));
+      output.classList.add('show');
+      const copyButton = document.createElement('button');
+      copyButton.type = 'button';
+      copyButton.className = 'button copy-button';
+      copyButton.textContent = 'Copy order summary';
+      copyButton.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(summary); copyButton.textContent = 'Copied!'; }
+        catch { copyButton.textContent = 'Select and copy the summary above'; }
+      });
+      output.append(copyButton);
+    });
   </script>
 </body>
 </html>
