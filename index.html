@@ -20,6 +20,7 @@
     .home-about{padding:clamp(3rem,7vw,6rem) 0;background:#fffdf7}
     .home-about h2,.home-categories h2{font-size:clamp(2rem,4vw,3rem);line-height:1.12;color:#20342a;margin:.5rem 0 1rem}
     .home-about p{line-height:1.8;color:#46564b}
+    .home-video{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:28px;box-shadow:0 18px 48px rgba(32,52,42,.16)}
     .home-categories{padding:clamp(3rem,7vw,6rem) 0;background:#e5eee4}
     .category-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:2rem}
     .category-card{overflow:hidden;background:#fffdf7;border-radius:20px;box-shadow:0 10px 28px rgba(32,52,42,.08)}
@@ -31,84 +32,18 @@
     .home-cta h2{font-size:clamp(1.8rem,4vw,2.8rem);margin:.5rem 0}
     .home-cta p{max-width:650px;margin:0 auto 1.25rem;line-height:1.7}
     .home-cta .home-button{background:#fffdf7;color:#244b38}
-    @media(max-width:760px){.home-hero-grid,.home-about-grid{grid-template-columns:1fr}.home-hero-grid{gap:2rem}.home-about-grid .home-photo{order:2}.category-grid{grid-template-columns:1fr}.category-card img{height:240px}}
+    @media(max-width:760px){.home-hero-grid,.home-about-grid{grid-template-columns:1fr}.home-hero-grid{gap:2rem}.home-about-grid .home-video{order:2}.category-grid{grid-template-columns:1fr}.category-card img{height:240px}}
   </style>
 </head>
 <body>
-  <header>
-    <div class="wrap nav">
-      <a class="brand" href="index.html"><span class="brand-mark">🐾</span><span>Pawtech Products</span></a>
-      <nav class="nav-links" aria-label="Main navigation">
-        <a href="index.html" aria-current="page">Home</a>
-        <a href="products.html">Products</a>
-        <a href="order.html">Order</a>
-        <a href="#about">About Us</a>
-      </nav>
-    </div>
-  </header>
+  <header><div class="wrap nav"><a class="brand" href="index.html"><span class="brand-mark">🐾</span><span>Pawtech Products</span></a><nav class="nav-links" aria-label="Main navigation"><a href="index.html" aria-current="page">Home</a><a href="products.html">Products</a><a href="order.html">Order</a><a href="#about">About Us</a></nav></div></header>
   <main>
-    <section class="home-hero">
-      <div class="wrap home-hero-grid">
-        <div>
-          <div class="eyebrow">Thoughtful products for every pet</div>
-          <h1>Smarter Care for Your <span>Favorite Companion.</span></h1>
-          <p class="home-lead">Give your pet the exact care they deserve with AI smart feeders &amp; ergonomic accessories. 🐾 #PetTech</p>
-          <div class="home-actions"><a class="home-button" href="products.html">Explore Products</a><a class="home-button" href="#about">Our Story</a></div>
-        </div>
-        <img class="home-photo" src="https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Happy golden dog enjoying time outdoors" fetchpriority="high">
-      </div>
-    </section>
-
-    <section class="home-about" id="about">
-      <div class="wrap home-about-grid">
-        <div>
-          <div class="eyebrow">A better kind of pet shopping</div>
-          <h2>Every pet is one of a kind.</h2>
-          <p>As pet owners, we always want what’s best for our companions. But finding products that fit their specific needs isn’t always easy. Pawtech began with a simple idea: pets are individuals, yet too many companies take a one-size-fits-all approach.</p>
-          <p>Breed, size, personality, activity level, and lifestyle all matter. We bring specialized products together in one place, so you can spend less time searching across different websites and more time finding what works for your pet.</p>
-          <p>From harnesses, coats, and accessories designed for different body types to engaging toys for different activity levels, smart feeders, GPS trackers, monitoring devices, and everyday wellness essentials, our goal is to make pet care easier and more enjoyable.</p>
-          <p>We want to make it easier to explore options, understand what suits your companion, and feel confident about your choices. Because no pet should have to settle for a product that doesn’t fit their needs.</p>
-        </div>
-        <img class="home-photo" src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Curious cat looking toward the camera" loading="lazy">
-      </div>
-    </section>
-
-    <section class="home-categories">
-      <div class="wrap">
-        <div class="eyebrow">Care made personal</div>
-        <h2>Thoughtful picks for every part of pet life.</h2>
-        <div class="category-grid">
-          <article class="category-card">
-            <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Two dogs enjoying a walk together" loading="lazy">
-            <div><h3>Comfort &amp; everyday gear</h3><p>Explore accessories made with different sizes, shapes, and everyday adventures in mind.</p></div>
-          </article>
-          <article class="category-card">
-            <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Dog relaxing comfortably at home" loading="lazy">
-            <div><h3>Play &amp; enrichment</h3><p>Find toys and activities to support curiosity, mental stimulation, and different energy levels.</p></div>
-          </article>
-          <article class="category-card">
-            <img src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Cat resting comfortably indoors" loading="lazy">
-            <div><h3>Smart care &amp; wellness</h3><p>Discover helpful pet technology and essentials for comfort, health, and daily routines.</p></div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="home-cta">
-      <div class="wrap">
-        <div class="eyebrow">For the companions who make life better</div>
-        <h2>Find the care that fits your pet.</h2>
-        <p>Browse specialized products and discover thoughtful ways to make everyday care a little easier.</p>
-        <a class="home-button" href="products.html">Shop Pawtech Products</a>
-      </div>
-    </section>
+    <section class="home-hero"><div class="wrap home-hero-grid"><div><div class="eyebrow">Thoughtful products for every pet</div><h1>Smarter Care for Your <span>Favorite Companion.</span></h1><p class="home-lead">Give your pet the exact care they deserve with AI smart feeders &amp; ergonomic accessories. 🐾 #PetTech</p><div class="home-actions"><a class="home-button" href="products.html">Explore Products</a><a class="home-button" href="#about">Our Story</a></div></div><img class="home-photo" src="https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Happy golden dog enjoying time outdoors" fetchpriority="high"></div></section>
+    <section class="home-about" id="about"><div class="wrap home-about-grid"><div><div class="eyebrow">A better kind of pet shopping</div><h2>Every pet is one of a kind.</h2><p>Pawtech brings thoughtful, specialized products together to make finding the right fit easier. From everyday gear and engaging toys to smart feeders and wellness essentials, we help you care for your companion with confidence.</p></div><iframe class="home-video" src="https://www.youtube-nocookie.com/embed/7E3ivBdgLa0" title="Pawtech Products commercial" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div></section>
+    <section class="home-categories"><div class="wrap"><div class="eyebrow">Care made personal</div><h2>Thoughtful picks for every part of pet life.</h2><div class="category-grid"><article class="category-card"><img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Two dogs enjoying a walk together" loading="lazy"><div><h3>Comfort &amp; everyday gear</h3><p>Explore accessories made with different sizes, shapes, and everyday adventures in mind.</p></div></article><article class="category-card"><img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Dog relaxing comfortably at home" loading="lazy"><div><h3>Play &amp; enrichment</h3><p>Find toys and activities to support curiosity, mental stimulation, and different energy levels.</p></div></article><article class="category-card"><img src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Cat resting comfortably indoors" loading="lazy"><div><h3>Smart care &amp; wellness</h3><p>Discover helpful pet technology and essentials for comfort, health, and daily routines.</p></div></article></div></div></section>
+    <section class="home-cta"><div class="wrap"><div class="eyebrow">For the companions who make life better</div><h2>Find the care that fits your pet.</h2><p>Browse specialized products and discover thoughtful ways to make everyday care a little easier.</p><a class="home-button" href="products.html">Shop Pawtech Products</a></div></section>
   </main>
-  <footer>
-    <div class="wrap footer-row">
-      <p>© <span id="year"></span> Pawtech Products · Smarter care for happier pets.</p>
-      <div class="footer-links"><a href="index.html">Home</a><a href="products.html">Products</a><a href="order.html">Order</a></div>
-    </div>
-  </footer>
+  <footer><div class="wrap footer-row"><p>© <span id="year"></span> Pawtech Products · Smarter care for happier pets.</p><div class="footer-links"><a href="index.html">Home</a><a href="products.html">Products</a><a href="order.html">Order</a></div></div></footer>
   <script>document.getElementById('year').textContent=new Date().getFullYear()</script>
 </body>
 </html>
